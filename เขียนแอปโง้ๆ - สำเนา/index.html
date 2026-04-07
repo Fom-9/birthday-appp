@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Page 1: Question with Photo - Premium Design -->
+    <div id="page1" class="page active">
+        <div class="phone-frame">
+            <div class="phone-camera"></div>
+            <div class="phone-content">
+                <div class="premium-page1">
+                    <div class="falling-letters"></div>
+                    <div class="page1-content">
+                        <div class="photo-frame-premium">
+                            <img id="page1-photo" src="punch.jpg" alt="Birthday Photo" class="page1-photo">
+                            <div class="photo-frame-border"></div>
+                        </div>
+                        <div class="question-box">
+                            <h2>วันนี้เกิดวันคุณใช่ไหมครับ? 🎂</h2>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-yes" onclick="goToPage2()">ช่ายย</button>
+                            <button class="btn btn-no" onclick="showConfirmNo()">ไม่ช่ายย</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 1b: Confirmation -->
+    <div id="page1b" class="page">
+        <div class="phone-frame">
+            <div class="phone-camera"></div>
+            <div class="phone-content">
+                <div class="premium-page1b">
+                    <div class="confirm-box-center">
+                        <h2> จริงหรอ ลองกดใหม่ดู 😊</h2>
+                        <div class="button-group button-group-confirm">
+                            <button class="btn btn-secondary" onclick="goToPage1()">กลับ</button>
+                            <button class="btn btn-no" onclick="exitApp()">ไม่ใช่จริงๆ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Birthday Animation - Premium Design -->
+    <div id="page2" class="page">
+        <div class="phone-frame">
+            <div class="phone-camera"></div>
+            <div class="phone-content">
+                <div class="premium-page2">
+                    <div class="countdown" id="countdown">
+                        <div class="countdown-number">5</div>
+                    </div>
+
+                    <div class="falling-letters-page2"></div>
+
+                    <div class="birthday-text-container">
+                        <h1 class="birthday-text" id="birthdayText">
+                            <span class="letter">H</span>
+                            <span class="letter">a</span>
+                            <span class="letter">p</span>
+                            <span class="letter">p</span>
+                            <span class="letter">y</span>
+                            <span class="letter">B</span>
+                            <span class="letter">i</span>
+                            <span class="letter">r</span>
+                            <span class="letter">t</span>
+                            <span class="letter">h</span>
+                            <span class="letter">d</span>
+                            <span class="letter">a</span>
+                            <span class="letter">y</span>
+                            <span class="letter">t</span>
+                            <span class="letter">o</span>
+                            <span class="letter">y</span>
+                            <span class="letter">o</span>
+                            <span class="letter">u</span>
+                        </h1>
+                    </div>
+                     <div id="balloons-container" class="balloons-container"></div>
+                    
+                    <div class="cake-container" id="cakeContainer">
+                        <div class="cake" id="cake">
+                            <div class="cake-plate"></div>
+                            <div class="cake-bottom" id="cakeBottom"></div>
+                            <div class="cake-middle" id="cakeMiddle"></div>
+                            <div class="cake-top" id="cakeTop"></div>
+                            <div class="cake-frosting"></div>
+                            <div class="candles" id="candles">
+                                <div class="candle"><div class="flame"></div></div>
+                                <div class="candle"><div class="flame"></div></div>
+                                <div class="candle"><div class="flame"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                                                      <div id="confetti-container" class="confetti-container"></div>
+                    
+                    <button class="btn btn-next" onclick="goToPage3()">ถัดไป</button>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+                    
+
+
+    <!-- Page 3: Large Polaroids (2 rows x 3 columns) -->
+    <div id="page3" class="page">
+        <div class="phone-frame">
+            <div class="phone-camera"></div>
+            <div class="phone-content">
+                <div class="page-container page3-container">
+                    <h2 style="margin-bottom: 10px; font-size: 1.1rem;">ฉลองวันเกิดของคุณกัน 🎊</h2>
+                    
+                    <div class="polaroid-gallery-2x3">
+                        <div class="polaroid-item-large">
+                            <div class="polaroid-card-large">
+                                <label for="photo1" class="photo-upload-area-large">
+                                    <img id="photo1-img" src="" alt="Photo 1">
+                                    <span id="photo1-icon" class="upload-icon-large">📷</span>
+                                </label>
+                                <input type="file" id="photo1" accept="image/*" onchange="loadPhoto(this, 'photo1-img', 'photo1-icon')">
+                                <div class="polaroid-text-large">
+                                    <p id="wish1" contenteditable="true">สุขสันต์ 🍰</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="polaroid-item-large">
+                            <div class="polaroid-card-large">
+                                <label for="photo2" class="photo-upload-area-large">
+                                    <img id="photo2-img" src="" alt="Photo 2">
+                                    <span id="photo2-icon" class="upload-icon-large">📷</span>
+                                </label>
+                                <input type="file" id="photo2" accept="image/*" onchange="loadPhoto(this, 'photo2-img', 'photo2-icon')">
+                                <div class="polaroid-text-large">
+                                    <p id="wish2" contenteditable="true">วันเกิดของคุณ</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="polaroid-item-large">
+                            <div class="polaroid-card-large">
+                                <label for="photo3" class="photo-upload-area-large">
+                                    <img id="photo3-img" src="" alt="Photo 3">
+                                    <span id="photo3-icon" class="upload-icon-large">📷</span>
+                                </label>
+                                <input type="file" id="photo3" accept="image/*" onchange="loadPhoto(this, 'photo3-img', 'photo3-icon')">
+                                <div class="polaroid-text-large">
+                                    <p id="wish3" contenteditable="true">ขอให้มีความสุขนะ</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="polaroid-item-large">
+                            <div class="polaroid-card-large">
+                                <label for="photo4" class="photo-upload-area-large">
+                                    <img id="photo4-img" src="" alt="Photo 4">
+                                    <span id="photo4-icon" class="upload-icon-large">📷</span>
+                                </label>
+                                <input type="file" id="photo4" accept="image/*" onchange="loadPhoto(this, 'photo4-img', 'photo4-icon')">
+                                <div class="polaroid-text-large">
+                                    <p id="wish4" contenteditable="true">เจอแต่เรื่องดีๆ</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="polaroid-item-large">
+                            <div class="polaroid-card-large">
+                                <label for="photo5" class="photo-upload-area-large">
+                                    <img id="photo5-img" src="" alt="Photo 5">
+                                    <span id="photo5-icon" class="upload-icon-large">📷</span>
+                                </label>
+                                <input type="file" id="photo5" accept="image/*" onchange="loadPhoto(this, 'photo5-img', 'photo5-icon')">
+                                <div class="polaroid-text-large">
+                                    <p id="wish5" contenteditable="true">ที่มาหาคุณ</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="polaroid-item-large">
+                            <div class="polaroid-card-large">
+                                <label for="photo6" class="photo-upload-area-large">
+                                    <img id="photo6-img" src="" alt="Photo 6">
+                                    <span id="photo6-icon" class="upload-icon-large">📸</span>
+                                </label>
+                                <input type="file" id="photo6" accept="image/*" onchange="loadPhoto(this, 'photo6-img', 'photo6-icon')">
+                                <div class="polaroid-text-large">
+                                    <p id="wish6" contenteditable="true">birthday 😋💕</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-next-page" onclick="goToPage4()">ถัดไป</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Small Polaroids + Wish Card -->
+    <div id="page4" class="page">
+        <div class="phone-frame">
+            <div class="phone-camera"></div>
+            <div class="phone-content">
+                <div class="page-container page4-container">
+                    <h2 style="margin-bottom: 8px; font-size: 1rem;">สุขสันต์วันเกิดนะครับ 🎉</h2>
+                    
+                    <div class="polaroid-gallery-small">
+                        <div class="polaroid-item-small">
+                            <div class="polaroid-card-small">
+                                <label for="photo-s1" class="photo-upload-area-small">
+                                    <img id="photo-s1-img" src="" alt="Photo 1">
+                                    <span id="photo-s1-icon" class="upload-icon-small">📷</span>
+                                </label>
+                                <input type="file" id="photo-s1" accept="image/*" onchange="loadPhoto(this, 'photo-s1-img', 'photo-s1-icon')">
+                                <div class="polaroid-text-small">
+                                    <p id="wish-s1" contenteditable="true">เริ่ดด 😍</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="polaroid-item-small">
+                            <div class="polaroid-card-small">
+                                <label for="photo-s2" class="photo-upload-area-small">
+                                    <img id="photo-s2-img" src="" alt="Photo 2">
+                                    <span id="photo-s2-icon" class="upload-icon-small">📷</span>
+                                </label>
+                                <input type="file" id="photo-s2" accept="image/*" onchange="loadPhoto(this, 'photo-s2-img', 'photo-s2-icon')">
+                                <div class="polaroid-text-small">
+                                    <p id="wish-s2" contenteditable="true">สวยมาก 🥰</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="polaroid-item-small">
+                            <div class="polaroid-card-small">
+                                <label for="photo-s3" class="photo-upload-area-small">
+                                    <img id="photo-s3-img" src="" alt="Photo 3">
+                                    <span id="photo-s3-icon" class="upload-icon-small">📷</span>
+                                </label>
+                                <input type="file" id="photo-s3" accept="image/*" onchange="loadPhoto(this, 'photo-s3-img', 'photo-s3-icon')">
+                                <div class="polaroid-text-small">
+                                    <p id="wish-s3" contenteditable="true">ของามๆ 😋</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="polaroid-item-small">
+                            <div class="polaroid-card-small">
+                                <label for="photo-s4" class="photo-upload-area-small">
+                                    <img id="photo-s4-img" src="" alt="Photo 4">
+                                    <span id="photo-s4-icon" class="upload-icon-small">📷</span>
+                                </label>
+                                <input type="file" id="photo-s4" accept="image/*" onchange="loadPhoto(this, 'photo-s4-img', 'photo-s4-icon')">
+                                <div class="polaroid-text-small">
+                                    <p id="wish-s4" contenteditable="true">น่ารักๆ 😚</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="polaroid-item-small">
+                            <div class="polaroid-card-small">
+                                <label for="photo-s5" class="photo-upload-area-small">
+                                    <img id="photo-s5-img" src="" alt="Photo 5">
+                                    <span id="photo-s5-icon" class="upload-icon-small">📷</span>
+                                </label>
+                                <input type="file" id="photo-s5" accept="image/*" onchange="loadPhoto(this, 'photo-s5-img', 'photo-s5-icon')">
+                                <div class="polaroid-text-small">
+                                    <p id="wish-s5" contenteditable="true">ขอสวยสุดๆ 😉</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="polaroid-item-small">
+                            <div class="polaroid-card-small">
+                                <label for="photo-s6" class="photo-upload-area-small">
+                                    <img id="photo-s6-img" src="" alt="Photo 6">
+                                    <span id="photo-s6-icon" class="upload-icon-small">📷</span>
+                                </label>
+                                <input type="file" id="photo-s6" accept="image/*" onchange="loadPhoto(this, 'photo-s6-img', 'photo-s6-icon')">
+                                <div class="polaroid-text-small">
+                                    <p id="wish-s6" contenteditable="true">เลิฟๆ💕</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="main-wish-card">
+                        <div class="wish-card-header">
+                            <h3>🎂 สุขสันต์วันเกิด 🎂</h3>
+                        </div>
+                        <div class="wish-card-content">
+                            <p id="main-wish" contenteditable="true">
+                                ขอให้วันนี้เต็มไปด้วยความสุข ตลอดปีและตลอดไป 🎉 <dr>
+                                ยิ้มเยอะๆและก็ขอให้เจอแต่เรื่องดีๆ มากมายละก็ขอ <dr>
+                                    มีแต่คนรักคุณและคนที่คุณรักนะครับ  ขอให้มีแต่ความสำเร็จและความโชคดีเข้ามาในชีวิตคุณนะครับ ขอให้ปีนี้จะเป็นปีที่ดีสำหรับคุณนะครับ
+                            </p>
+                        </div>
+                        <div class="wish-card-footer">
+                            <p>✨ ด้วยใจและปรารถนา ✨</p>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="finishBirthday()">เสร็จสิ้น</button>
+
+                     <button onclick="generateShareLink()" class="btn btn-primary">
+                         📤 แชร์ให้เพื่อน
+                        </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="birthday-song" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"></audio>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+
